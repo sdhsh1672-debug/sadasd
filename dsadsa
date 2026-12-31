@@ -8574,9 +8574,23 @@ function UI:_BuildWindow(Config, startup)
             local count = (Window._PanelCount or 0) + 1
             Window._PanelCount = count
             local button = HeaderButton(options.Name or "CustomPanelButton", options.Icon or "message-circle", 0, function() api:Toggle() end)
-            button.Position = UDim2.new(0,114 + count * 32,0,12)
-            TitleLabel.Position = UDim2.new(0,148 + count * 32,0,8)
-            TitleLabel.Size = UDim2.new(1,-264 - count * 32,0,36)
+            if Window.Layout == "Compact" and Window.HeaderUtilities then
+                -- AERO_PANEL_TRAY: custom panel buttons join the grouped toolbar.
+                button.Parent = Window.HeaderUtilities
+                button.LayoutOrder = 940 + count * 10
+                button.ZIndex = 204
+                button.Visible = true
+                local size = UserInputService.TouchEnabled and 28 or 26
+                button.Size = UDim2.fromOffset(size, size)
+                if type(Window.SetControlIcon) == "function" then
+                    Window:SetControlIcon(button, options.Icon or "message-circle", "ToolbarIcon|Text")
+                end
+                if type(Window.LayoutCompactHeader) == "function" then Window:LayoutCompactHeader() end
+            else
+                button.Position = UDim2.new(0,114 + count * 32,0,12)
+                TitleLabel.Position = UDim2.new(0,148 + count * 32,0,8)
+                TitleLabel.Size = UDim2.new(1,-264 - count * 32,0,36)
+            end
             api.Button = button
         end
         return api
