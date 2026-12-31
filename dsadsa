@@ -5568,7 +5568,7 @@ function UI:_BuildWindow(Config, startup)
                 local sectionIcon=VexUI:Create("ImageLabel",{
                     Name="SectionIcon",Parent=section,BackgroundTransparency=1,
                     AnchorPoint=Vector2.new(0,0.5),
-                    Position=adaptive and UDim2.new(0,navWide and 10 or 8,0.5,0) or UDim2.new(0,10,0.5,0),
+                    Position=adaptive and UDim2.new(0,navWide and -22 or -18,0.5,0) or UDim2.new(0,-22,0.5,0),
                     Size=UDim2.fromOffset(14,14),Image=GetIcon(Config.GroupIcon),
                     ImageTransparency=0,ZIndex=205,ThemeID={ImageColor3="Muted"},
                 })
@@ -5580,6 +5580,7 @@ function UI:_BuildWindow(Config, startup)
                     section.UIPadding.PaddingLeft=UDim.new(0,32)
                 end
             end
+            state:Render()
         end
 
         local TabBack = VexUI:Create("Frame", {
@@ -8790,6 +8791,9 @@ function UI:_BuildWindow(Config, startup)
                             header.TextXAlignment=wide and Enum.TextXAlignment.Left or Enum.TextXAlignment.Center
                             header.UIPadding.PaddingLeft=UDim.new(0,wide and (sectionState.Icon and 32 or 10) or (sectionState.Icon and 26 or 6))
                             header.UIPadding.PaddingRight=UDim.new(0,wide and 26 or (sectionState.Icon and 8 or 6))
+                            if sectionState.Icon then
+                                sectionState.Icon.Position=UDim2.new(0,wide and -22 or -18,0.5,0)
+                            end
                             local arrow=sectionState.Arrow
                             if arrow then
                                 arrow.Visible=wide
