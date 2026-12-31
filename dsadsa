@@ -8637,7 +8637,7 @@ function UI:_BuildWindow(Config, startup)
             local logo=Style.logo(Main,16,mid-13,26)
             logo.ZIndex=201
             for _,path in logo:GetChildren() do if path:IsA("Path2D") then path.ZIndex=201 end end
-            brand.Position=UDim2.fromOffset(58,mid-14)
+            brand.Position=UDim2.fromOffset(52,mid-14)
             brand.RichText=false
             brand.Font=Enum.Font.BuilderSansExtraBold
             function Window:RefreshWordmark(theme)
