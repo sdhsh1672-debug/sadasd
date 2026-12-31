@@ -8800,11 +8800,11 @@ function UI:_BuildWindow(Config, startup)
         -- AERO_NAV_PANEL: solid surface behind the tab list.
         local function horizontalList(name, position, size)
             return VexUI:Create("ScrollingFrame", {Name = name, Parent = Main,
-                Position = position, Size = size, BackgroundTransparency = 0, BorderSizePixel = 0,
-                BackgroundColor3 = Color3.fromRGB(28, 28, 28),
+                Position = position, Size = size, BackgroundTransparency = 0.15, BorderSizePixel = 0,
+                BackgroundColor3 = Color3.fromRGB(40, 40, 40),
                 CanvasSize = UDim2.fromOffset(0, 0), AutomaticCanvasSize = Enum.AutomaticSize.X,
                 ScrollingDirection = Enum.ScrollingDirection.X, ScrollBarThickness = 2,
-                Active = true, ZIndex = 202, ThemeID = {BackgroundColor3 = "SideBar", ScrollBarImageColor3 = "Outline"}}, {
+                Active = true, ZIndex = 202, ThemeID = {BackgroundColor3 = "ElementColor", ScrollBarImageColor3 = "Outline"}}, {
                 VexUI:Create("UICorner", {CornerRadius = UDim.new(0, 10)}),
                 VexUI:Create("UIStroke", {ApplyStrokeMode = Enum.ApplyStrokeMode.Border, Thickness = 1, Transparency = 0.6, ThemeID = {Color = "Outline"}}),
                 VexUI:Create("UIListLayout", {FillDirection = Enum.FillDirection.Horizontal,
@@ -8856,6 +8856,22 @@ function UI:_BuildWindow(Config, startup)
             local active=tab.Selected
             if active and tab.NavigationSection and not tab.NavigationSection.Expanded then
                 tab.NavigationSection:SetExpanded(true)
+            end
+            -- AERO_NAV_ZFIX: category headers must sit above the tab-list panel.
+            if self.NavigationStyle=="Adaptive" and self.NavigationSections then
+                for _, sectionState in pairs(self.NavigationSections) do
+                    local header=sectionState.Header
+                    if header then
+                        header.ZIndex=204
+                        local arrow=sectionState.Arrow
+                        if arrow then
+                            arrow.ZIndex=205
+                            for _, child in ipairs(arrow:GetChildren()) do
+                                if child:IsA("GuiObject") then child.ZIndex=206 end
+                            end
+                        end
+                    end
+                end
             end
             row.ZIndex=203
             row.TextButton.ZIndex=207
