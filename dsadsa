@@ -2255,7 +2255,7 @@ local Style = makeStyle()
 -- AERO_RASTER_ICONS: rasterize Lucide vector glyphs once with EditableImage.
 -- Single ImageLabel per icon: no Path2D ghosting on scroll and much lighter UI rendering.
 local iconRasterCache, iconRasterFailed = {}, false
-local DISCORD_ICON_MASK = "ad00011001200a000120011016000110014f018f01cf01ff01bf0a0001bf01ff01cf018f014f011010000140019f01ef05ff0150023f047f023f015005ff01ef019f01400c00011001df1aff01df01100a0001a01cff01a0090001301eff0140080001bf1eff01cf0700015020ff0160060001df20ff01cf0500014022ff0140040001a022ff01b00300011001ef23ff01200200016024ff0160020001c009ff01f001b0018001d00aff01d0018001b001f009ff01b0020001ef08ff01e001300300016008ff01600300013001e009ff013009ff01500500019006ff01a00500014009ff0140016009ff0600014006ff0140060001f008ff018001a008ff01c0070006ff0110060001c008ff01a001c008ff01ef0600014006ff0140060001ef08ff02c009ff01500500019006ff01900500014009ff01ef01cf09ff01df01300300015008ff01600300013001df15ff01ef019f017f01af0aff01bf017f019f01ef83ff01f008ff01c001b012ff01b001c008ff01e0016001f007ff01af0220017001d00cff01c00170022001af07ff01f00150012001c008ff019f0130011001400170018004c001800170014001100130019f08ff01b001100400014001e006ff01f001100e00012001f006ff01e001400800016001e004ff01801000018004ff01d001600c00014001a001f001d0120001d001f001a001401100012012000120aa00"
+local DISCORD_ICON_MASK = "ad00011001200a000120011016000110014f018f01cf01ff01bf0a0001bf01ff01cf018f014f011010000140019f01ef05ff0150023f047f023f015005ff01ef019f01400c00011001df1aff01df01100a0001a01cff01a0090001301eff0140080001bf1eff01cf0700015020ff0160060001df20ff01cf0500014022ff0140040001a022ff01b00300011001ef23ff01200200016024ff0160020001c009ff01f001b0018001d00aff01d0018001b001f009ff01b0020001ef08ff01e001300300016008ff01600300013001e009ff0100013009ff01500500019006ff01a00500014009ff0140016009ff0600014006ff0140060001f008ff018001a008ff01c0070006ff0110060001c008ff01a001c008ff01ef0600014006ff0140060001ef08ff02c009ff01500500019006ff01900500014009ff01ef01cf09ff01df01300300015008ff01600300013001df15ff01ef019f017f01af0aff01bf017f019f01ef83ff01f008ff01c001b012ff01b001c008ff01e0016001f007ff01af0220017001d00cff01c00170022001af07ff01f001500100012001c008ff019f01300100011001400170018004c0018001700140011001000130019f08ff01b001100400014001e006ff01f001100e00012001f006ff01e001400800016001e004ff01801000018004ff01d001600c00014001a001f001d0120001d001f001a001401100012012000120aa00"
 local function buildRasterIcon(glyphName)
     if glyphName == "discord" then
         local assetService = game:GetService("AssetService")
@@ -8797,12 +8797,16 @@ function UI:_BuildWindow(Config, startup)
             Position = UDim2.new(0, 0, 1, -Window.DockHeight), Size = UDim2.new(1, 0, 0, 1),
             BackgroundTransparency = 1, BorderSizePixel = 0, ZIndex = 200, Visible = false,
             ThemeID = {BackgroundColor3 = "Outline"}})
+        -- AERO_NAV_PANEL: solid surface behind the tab list.
         local function horizontalList(name, position, size)
             return VexUI:Create("ScrollingFrame", {Name = name, Parent = Main,
-                Position = position, Size = size, BackgroundTransparency = 1, BorderSizePixel = 0,
+                Position = position, Size = size, BackgroundTransparency = 0, BorderSizePixel = 0,
+                BackgroundColor3 = Color3.fromRGB(28, 28, 28),
                 CanvasSize = UDim2.fromOffset(0, 0), AutomaticCanvasSize = Enum.AutomaticSize.X,
                 ScrollingDirection = Enum.ScrollingDirection.X, ScrollBarThickness = 2,
-                Active = true, ZIndex = 202, ThemeID = {ScrollBarImageColor3 = "Outline"}}, {
+                Active = true, ZIndex = 202, ThemeID = {BackgroundColor3 = "SideBar", ScrollBarImageColor3 = "Outline"}}, {
+                VexUI:Create("UICorner", {CornerRadius = UDim.new(0, 10)}),
+                VexUI:Create("UIStroke", {ApplyStrokeMode = Enum.ApplyStrokeMode.Border, Thickness = 1, Transparency = 0.6, ThemeID = {Color = "Outline"}}),
                 VexUI:Create("UIListLayout", {FillDirection = Enum.FillDirection.Horizontal,
                     VerticalAlignment = Enum.VerticalAlignment.Center, SortOrder = Enum.SortOrder.LayoutOrder,
                     Padding = UDim.new(0, 5)}),
