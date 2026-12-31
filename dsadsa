@@ -8788,8 +8788,8 @@ function UI:_BuildWindow(Config, startup)
                             header.Size=wide and UDim2.new(1,-8,0,30) or UDim2.fromOffset(104,28)
                             header.TextSize=11
                             header.TextXAlignment=wide and Enum.TextXAlignment.Left or Enum.TextXAlignment.Center
-                            header.UIPadding.PaddingLeft=UDim.new(0,wide and 10 or 6)
-                            header.UIPadding.PaddingRight=UDim.new(0,wide and 26 or 6)
+                            header.UIPadding.PaddingLeft=UDim.new(0,wide and (sectionState.Icon and 32 or 10) or (sectionState.Icon and 26 or 6))
+                            header.UIPadding.PaddingRight=UDim.new(0,wide and 26 or (sectionState.Icon and 8 or 6))
                             local arrow=sectionState.Arrow
                             if arrow then
                                 arrow.Visible=wide
