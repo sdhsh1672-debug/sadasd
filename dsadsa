@@ -5516,7 +5516,7 @@ function UI:_BuildWindow(Config, startup)
             if Window.Layout == "Compact" then
                 local adaptive=Window.NavigationStyle=="Adaptive"
                 local navWide=not adaptive or Window.SideBarWidth>0
-                section.Size=adaptive and (navWide and UDim2.new(1,-8,0,30) or UDim2.fromOffset(92,28)) or UDim2.new(1, 0, 0, UserInputService.TouchEnabled and 36 or 32)
+                section.Size=adaptive and (navWide and UDim2.new(1,-8,0,30) or UDim2.fromOffset(104,28)) or UDim2.new(1, 0, 0, UserInputService.TouchEnabled and 36 or 32)
                 section.TextSize=adaptive and 11 or 12
                 section.UICorner.CornerRadius=UDim.new(0,adaptive and 6 or 4)
                 section.UIStroke.Transparency=1
@@ -5538,6 +5538,7 @@ function UI:_BuildWindow(Config, startup)
                     section.BackgroundTransparency = self.Hovered and 0.84 or 1
                     section.UIStroke.Transparency = 1
                     VexUI:AddThemeObject(section, {BackgroundColor3 = "ElementColor", TextColor3 = self.Expanded and "Text" or "Muted"})
+                    if self.Icon then VexUI:AddThemeObject(self.Icon, {ImageColor3 = self.Expanded and "Accent" or (self.Hovered and "Text" or "Muted")}) end
                     return
                 end
                 Utility:TweenObject(section,{BackgroundTransparency=self.Hovered and 0.9 or self.Expanded and 0.94 or 0.97},0.12)
@@ -5561,14 +5562,23 @@ function UI:_BuildWindow(Config, startup)
             end)
             section.MouseEnter:Connect(function()state.Hovered=true;state:Render()end)
             section.MouseLeave:Connect(function()state.Hovered=false;state:Render()end)
-            if Config.GroupIcon and Window.NavigationStyle ~= "Adaptive" then
-                section.UIPadding.PaddingLeft=UDim.new(0,32)
-                VexUI:Create("ImageLabel",{
+            if Config.GroupIcon then
+                local adaptive=Window.NavigationStyle=="Adaptive"
+                local navWide=not adaptive or Window.SideBarWidth>0
+                local sectionIcon=VexUI:Create("ImageLabel",{
                     Name="SectionIcon",Parent=section,BackgroundTransparency=1,
-                    AnchorPoint=Vector2.new(0,0.5),Position=UDim2.new(0,-22,0.5,0),
+                    AnchorPoint=Vector2.new(0,0.5),
+                    Position=adaptive and UDim2.new(0,navWide and 10 or 8,0.5,0) or UDim2.new(0,10,0.5,0),
                     Size=UDim2.fromOffset(14,14),Image=GetIcon(Config.GroupIcon),
-                    ImageTransparency=0,ZIndex=5,ThemeID={ImageColor3="IconColor"},
+                    ImageTransparency=0,ZIndex=205,ThemeID={ImageColor3="Muted"},
                 })
+                state.Icon=sectionIcon
+                if adaptive then
+                    section.UIPadding.PaddingLeft=UDim.new(0,navWide and 32 or 26)
+                    section.UIPadding.PaddingRight=UDim.new(0,navWide and 26 or 8)
+                else
+                    section.UIPadding.PaddingLeft=UDim.new(0,32)
+                end
             end
         end
 
@@ -8775,7 +8785,7 @@ function UI:_BuildWindow(Config, startup)
                     for _,sectionState in pairs(self.NavigationSections) do
                         local header=sectionState.Header
                         if header then
-                            header.Size=wide and UDim2.new(1,-8,0,30) or UDim2.fromOffset(92,28)
+                            header.Size=wide and UDim2.new(1,-8,0,30) or UDim2.fromOffset(104,28)
                             header.TextSize=11
                             header.TextXAlignment=wide and Enum.TextXAlignment.Left or Enum.TextXAlignment.Center
                             header.UIPadding.PaddingLeft=UDim.new(0,wide and 10 or 6)
@@ -8797,16 +8807,13 @@ function UI:_BuildWindow(Config, startup)
             Position = UDim2.new(0, 0, 1, -Window.DockHeight), Size = UDim2.new(1, 0, 0, 1),
             BackgroundTransparency = 1, BorderSizePixel = 0, ZIndex = 200, Visible = false,
             ThemeID = {BackgroundColor3 = "Outline"}})
-        -- AERO_NAV_PANEL: solid surface behind the tab list.
+        -- AERO_NAV_PANEL: transparent tab list matches the window surface.
         local function horizontalList(name, position, size)
             return VexUI:Create("ScrollingFrame", {Name = name, Parent = Main,
-                Position = position, Size = size, BackgroundTransparency = 0.15, BorderSizePixel = 0,
-                BackgroundColor3 = Color3.fromRGB(40, 40, 40),
+                Position = position, Size = size, BackgroundTransparency = 1, BorderSizePixel = 0,
                 CanvasSize = UDim2.fromOffset(0, 0), AutomaticCanvasSize = Enum.AutomaticSize.X,
                 ScrollingDirection = Enum.ScrollingDirection.X, ScrollBarThickness = 2,
-                Active = true, ZIndex = 202, ThemeID = {BackgroundColor3 = "ElementColor", ScrollBarImageColor3 = "Outline"}}, {
-                VexUI:Create("UICorner", {CornerRadius = UDim.new(0, 10)}),
-                VexUI:Create("UIStroke", {ApplyStrokeMode = Enum.ApplyStrokeMode.Border, Thickness = 1, Transparency = 0.6, ThemeID = {Color = "Outline"}}),
+                Active = true, ZIndex = 202, ThemeID = {ScrollBarImageColor3 = "Outline"}}, {
                 VexUI:Create("UIListLayout", {FillDirection = Enum.FillDirection.Horizontal,
                     VerticalAlignment = Enum.VerticalAlignment.Center, SortOrder = Enum.SortOrder.LayoutOrder,
                     Padding = UDim.new(0, 5)}),
@@ -8889,7 +8896,7 @@ function UI:_BuildWindow(Config, startup)
             title.TextWrapped=wide
             title.TextTruncate=Enum.TextTruncate.AtEnd
             title.TextXAlignment=Enum.TextXAlignment.Left
-            title.UIPadding.PaddingLeft=UDim.new(0,14)
+            title.UIPadding.PaddingLeft=UDim.new(0,tab.NavigationSection and 28 or 14)
             title.UIPadding.PaddingRight=UDim.new(0,24)
             VexUI:AddThemeObject(title,{TextColor3=active and "Text" or (tab.Hovered and "Text" or "NavIcon")})
             if tab.HomeIndicator then
